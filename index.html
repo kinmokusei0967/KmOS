@@ -163,6 +163,43 @@
       border-color: #9333ea;
     }
 
+    /* 場外通販地區卡片按鈕 */
+    .region-card-btn {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid rgba(6, 21, 71, 0.15);
+      border-radius: 12px;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    .region-card-btn:hover {
+      background: #ffffff;
+      transform: translateY(-3px);
+      border-color: #061547;
+      box-shadow: 0 10px 24px -6px rgba(6, 21, 71, 0.18);
+    }
+    .region-card-btn.active {
+      background: #061547;
+      color: #ffffff;
+      border-color: #061547;
+      box-shadow: -4px -4px 0px #d8bd68, 6px 6px 0px rgba(6, 21, 71, 0.28);
+    }
+    .region-card-btn.active .region-subtext {
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .region-card-btn.active .region-code-pill {
+      background: #d8bd68;
+      color: #061547;
+    }
+
+    /* RG34 彈出動畫 */
+    .pop-reveal {
+      animation: popRevealAnim 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popRevealAnim {
+      0% { opacity: 0; transform: scale(0.9) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
     .backing-plate, #mainNavyFrame {
       transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
     }
@@ -316,8 +353,8 @@
         <div class="w-5 h-4 bg-gray-100 rounded ml-9 mt-1 hidden lg:block"></div>
       </div>
 
-      <!-- 左側導航選單 (3 大頁面：個人資料 / 作品 / 最新商品) -->
-      <nav class="grid grid-cols-3 lg:flex lg:flex-col gap-2" aria-label="Main Navigation">
+      <!-- 左側導航選單 (4 大頁面：個人資料 / 作品 / 最新商品 / 場外通販) -->
+      <nav class="grid grid-cols-2 sm:grid-cols-4 lg:flex lg:flex-col gap-2" aria-label="Main Navigation">
         <button type="button" data-tab="profile" class="ef-nav-btn active py-3 px-5 text-left text-sm sm:text-base text-gray-800 flex items-center justify-between group">
           <span data-i18n="nav_profile">個人資料</span>
           <span class="text-[10px] font-mono text-gray-400 group-hover:text-black">01</span>
@@ -334,6 +371,14 @@
             <span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping"></span>
           </span>
           <span class="text-[10px] font-mono text-gray-400 group-hover:text-black">03</span>
+        </button>
+
+        <button type="button" data-tab="mailorder" class="ef-nav-btn py-3 px-5 text-left text-sm sm:text-base text-gray-700 flex items-center justify-between group">
+          <span class="flex items-center gap-1.5">
+            <span data-i18n="nav_mailorder">場外通販</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          </span>
+          <span class="text-[10px] font-mono text-gray-400 group-hover:text-black">04</span>
         </button>
       </nav>
 
@@ -366,7 +411,7 @@
     <div class="hidden lg:flex flex-col gap-1 pt-6 border-t border-gray-200/80 text-[11px] font-mono text-gray-400">
       <div class="flex items-center gap-2">
         <span id="sidebarSyncDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span id="sidebarSyncLabel" class="text-gray-500 font-bold">PIXIV LIVE: #151125057</span>
+        <span id="sidebarSyncLabel" class="text-gray-500 font-bold">KMOS GALLERY ONLINE</span>
       </div>
       <div>kinmokusei0967@gmail.com // VER 777.0</div>
     </div>
@@ -471,7 +516,7 @@
             </div>
 
             <div class="text-xs font-mono text-gray-700 font-bold" id="carouselCounter">
-              01 - 03 / 10
+              01 - 03 / 11
             </div>
           </div>
 
@@ -567,6 +612,70 @@
 
         </section>
 
+        <!-- =====================================================
+             第四部分：場外通販 (HK 地區 / TW 地區 -> 彈出 RG34 跳轉按鈕)
+        ====================================================== -->
+        <section id="sec-mailorder" class="relative z-10 w-full h-full hidden flex-col items-center justify-center section-fade px-2 sm:px-6">
+
+          <!-- 標題區塊 -->
+          <div class="text-center mb-5">
+            <div class="inline-block text-[10px] font-mono uppercase tracking-widest bg-ef-navy text-white px-2.5 py-0.5 rounded mb-2">
+              MAIL ORDER // ONLINE STORE
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-black tracking-tight" data-i18n="mailorder_title">
+              場外通販
+            </h2>
+            <p class="text-xs sm:text-sm text-gray-600 font-medium mt-1" data-i18n="mailorder_subtitle">
+              請選擇您所在的地區以查看目前開放的場次通販表單
+            </p>
+          </div>
+
+          <!-- 地區選擇按鈕：HK 地區 / TW 地區 -->
+          <div class="w-full max-w-[580px] grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <button type="button" data-region="hk" class="region-card-btn p-5 text-left flex items-center justify-between group">
+              <div>
+                <span class="region-code-pill inline-block text-[10px] font-mono font-black bg-ef-navy text-white px-2 py-0.5 rounded mb-2 transition-colors">
+                  REGION // HK
+                </span>
+                <div class="text-xl font-black tracking-tight" data-i18n="region_hk">HK 地區</div>
+                <div class="region-subtext text-xs text-gray-500 font-medium mt-0.5" data-i18n="region_hk_sub">香港本地順豐／平郵通販</div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-lg opacity-60 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+
+            <button type="button" data-region="tw" class="region-card-btn p-5 text-left flex items-center justify-between group">
+              <div>
+                <span class="region-code-pill inline-block text-[10px] font-mono font-black bg-ef-navy text-white px-2 py-0.5 rounded mb-2 transition-colors">
+                  REGION // TW
+                </span>
+                <div class="text-xl font-black tracking-tight" data-i18n="region_tw">TW 地區</div>
+                <div class="region-subtext text-xs text-gray-500 font-medium mt-0.5" data-i18n="region_tw_sub">台灣地區場後線上通販</div>
+              </div>
+              <i class="fa-solid fa-chevron-right text-lg opacity-60 group-hover:translate-x-1 transition-transform"></i>
+            </button>
+          </div>
+
+          <!-- 點擊 HK / TW 後彈出的 RG34 按鈕容器 -->
+          <div id="mailOrderEventPopup" class="hidden w-full max-w-[580px] mt-5 bg-white/95 rounded-xl border-2 border-ef-navy p-5 shadow-xl">
+            <div class="flex items-center justify-between border-b border-gray-200 pb-2.5 mb-4">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                <span id="popupRegionTitle" class="text-xs font-mono font-black text-ef-navy tracking-wider uppercase">
+                  HK // AVAILABLE EVENTS
+                </span>
+              </div>
+              <button type="button" id="closeMailOrderPopup" title="關閉" class="text-gray-400 hover:text-black transition-colors text-sm px-1.5">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+
+            <div id="mailOrderEventButtons" class="flex flex-wrap items-center justify-center gap-3">
+              <!-- 由 JS 動態彈出 RG34 跳轉按鈕 -->
+            </div>
+          </div>
+
+        </section>
+
       </div>
     </div>
   </div>
@@ -581,17 +690,18 @@
       fanboxUrl: 'https://kmos.fanbox.cc/',
       patreonUrl: 'https://www.patreon.com/c/KMOS70967?vanity=user',
 
-      // 1. 作品列表
+      // 1. 作品列表（已刪除原本第一張，於最上方新增 2 張自訂圖片欄位）
       blueArchiveArtworks: [
-        { id: '153613443', title: 'ファム', img: 'femme.png', url: 'https://www.pixiv.net/artworks/153613443' },
-        { id: '152983437', title: 'マナミ', img: 'minami.png', url: 'https://www.pixiv.net/artworks/152983437' },
+        { id: 'NEW_01', title: '新作品名稱 1', img: 'new1.png', url: 'https://www.pixiv.net/artworks/填入作品ID1' },
+        { id: 'NEW_02', title: '新作品名稱 2', img: 'new2.png', url: 'https://www.pixiv.net/artworks/填入作品ID2' },
+        { id: '150827146', title: 'ツムギ', img: 'ツムギ.png', url: 'https://www.pixiv.net/artworks/150827146' },
         { id: '149329471', title: 'サユリ', img: 'サユリ.png', url: 'https://www.pixiv.net/artworks/149329471' },
         { id: '149328986', title: '渡海ココロ', img: '渡海ココロ.png', url: 'https://www.pixiv.net/artworks/149328986' },
         { id: '149719494', title: 'ミカ', img: 'ミカ.png', url: 'https://www.pixiv.net/artworks/149719494' },
         { id: '149824872', title: 'セイア', img: 'セイア.png', url: 'https://www.pixiv.net/artworks/149824872' },
         { id: '149104456', title: 'コトネ', img: 'コトネ.png', url: 'https://www.pixiv.net/artworks/149104456' },
         { id: '148921771', title: 'チアキ', img: 'チアキ.png', url: 'https://www.pixiv.net/artworks/148921771' },
-        { id: '153023181', title: 'ウララ', img: 'urara.png', url: 'https://www.pixiv.net/artworks/153023181' },
+        { id: '146136319', title: '睦月', img: '睦月.png', url: 'https://www.pixiv.net/artworks/146136319' },
         { id: '148847595', title: 'サツキ', img: 'サツキ.png', url: 'https://www.pixiv.net/artworks/148847595' }
       ],
 
@@ -626,7 +736,31 @@
           fallbackImg: 'plan_l.png',
           url: 'https://www.patreon.com/c/KMOS70967?vanity=user'
         }
-      ]
+      ],
+
+      // 4. 第四頁：場外通販地區與彈出場次按鈕設定（之後若要分開 TW 連結或加新場次可直接在此修改）
+      mailOrder: {
+        hk: {
+          headerLabel: 'HK 地區 // 開放中場次',
+          events: [
+            {
+              name: 'RG34',
+              sub: '《AFTER SUNSET》場後通販表單',
+              url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_pDf2X-wilU8YjJs3cRK6MJnX2f99ix4WHzgLIleRKs8o2w/viewform?usp=dialog'
+            }
+          ]
+        },
+        tw: {
+          headerLabel: 'TW 地區 // 開放中場次',
+          events: [
+            {
+              name: 'RG34',
+              sub: '《AFTER SUNSET》場後通販表單',
+              url: 'https://docs.google.com/forms/d/e/1FAIpQLSe_pDf2X-wilU8YjJs3cRK6MJnX2f99ix4WHzgLIleRKs8o2w/viewform?usp=dialog'
+            }
+          ]
+        }
+      }
     };
 
     const I18N = {
@@ -634,6 +768,7 @@
         nav_profile: '個人資料',
         nav_works: '作品',
         nav_shop: '最新商品',
+        nav_mailorder: '場外通販',
         click_sound_hint: '點擊頭像播放音效 (滿20次掉金幣)',
         about_title: 'About me',
         about_p1: '你好，我是 <strong class="font-black text-ef-navy">KmOS</strong>！<br>專注於二次元角色插畫、原創與二創同人繪製。',
@@ -642,12 +777,19 @@
         top_limit: '已經到頂了',
         bottom_limit: '已經到底了',
         shop_filter_all: '全部最新商品',
-        shop_sponsor_label: '贊助方案：'
+        shop_sponsor_label: '贊助方案：',
+        mailorder_title: '場外通販',
+        mailorder_subtitle: '請選擇您所在的地區以查看目前開放的場次通販表單',
+        region_hk: 'HK 地區',
+        region_hk_sub: '香港本地順豐／平郵通販',
+        region_tw: 'TW 地區',
+        region_tw_sub: '台灣地區場後線上通販'
       },
       'zh-Hans': {
         nav_profile: '个人资料',
         nav_works: '作品',
         nav_shop: '最新商品',
+        nav_mailorder: '场外通贩',
         click_sound_hint: '点击头像播放音效 (满20次掉金币)',
         about_title: 'About me',
         about_p1: '你好，我是 <strong class="font-black text-ef-navy">KmOS</strong>！<br>专注于二次元角色插画、原创与二创同人绘制。',
@@ -656,12 +798,19 @@
         top_limit: '已经到顶了',
         bottom_limit: '已经到底了',
         shop_filter_all: '全部最新商品',
-        shop_sponsor_label: '赞助方案：'
+        shop_sponsor_label: '赞助方案：',
+        mailorder_title: '场外通贩',
+        mailorder_subtitle: '请选择您所在的地区以查看目前开放的场次通贩表单',
+        region_hk: 'HK 地区',
+        region_hk_sub: '香港本地顺丰／平邮通贩',
+        region_tw: 'TW 地区',
+        region_tw_sub: '台湾地区场后线上通贩'
       },
       'en': {
         nav_profile: 'Profile',
         nav_works: 'Artworks',
         nav_shop: 'Latest Shop',
+        nav_mailorder: 'Mail Order',
         click_sound_hint: 'Click for 10 SFX! (20 clicks = Coin)',
         about_title: 'About me',
         about_p1: 'Hi, I am <strong class="font-black text-ef-navy">KmOS</strong>!<br>Digital illustrator specializing in anime character art & doujin works.',
@@ -670,12 +819,19 @@
         top_limit: 'Newest reached',
         bottom_limit: 'End of list',
         shop_filter_all: 'All Releases',
-        shop_sponsor_label: 'Support:'
+        shop_sponsor_label: 'Support:',
+        mailorder_title: 'Online Mail Order',
+        mailorder_subtitle: 'Select your region to view available event order forms',
+        region_hk: 'Hong Kong (HK)',
+        region_hk_sub: 'Local SF Express / Post Delivery',
+        region_tw: 'Taiwan (TW)',
+        region_tw_sub: 'Taiwan Post-Event Mail Order'
       },
       'ja': {
         nav_profile: 'プロフィール',
         nav_works: '作品一覧',
         nav_shop: '最新グッズ・投稿',
+        nav_mailorder: '事後通販',
         click_sound_hint: 'クリックで10種の効果音！(20回でコイン音)',
         about_title: 'About me',
         about_p1: 'こんにちは、<strong class="font-black text-ef-navy">KmOS</strong> です！<br>二次元キャラクターイラスト・同人作品を制作しています。',
@@ -684,7 +840,13 @@
         top_limit: 'これ以上戻れません',
         bottom_limit: '最後のページです',
         shop_filter_all: 'すべて表示',
-        shop_sponsor_label: 'ご支援：'
+        shop_sponsor_label: 'ご支援：',
+        mailorder_title: '事後通販',
+        mailorder_subtitle: 'お住まいの地域を選択して、受付中のイベント通販フォームをご確認ください',
+        region_hk: 'HK 地域（香港）',
+        region_hk_sub: '香港国内向け事後通販',
+        region_tw: 'TW 地域（台湾）',
+        region_tw_sub: '台湾向け事後通販'
       }
     };
 
@@ -936,20 +1098,22 @@
       }
       bindAvatarPop('mainAvatarBtn');
 
-      // 5. 左側導航選單切換 (3 頁：profile / works / shop)
+      // 5. 左側導航選單切換 (4 頁：profile / works / shop / mailorder)
       const navButtons = document.querySelectorAll('[data-tab]');
       const hudSectionCode = document.getElementById('hudSectionCode');
 
       const sections = {
         profile: document.getElementById('sec-profile'),
         works: document.getElementById('sec-works'),
-        shop: document.getElementById('sec-shop')
+        shop: document.getElementById('sec-shop'),
+        mailorder: document.getElementById('sec-mailorder')
       };
 
       const hudLabels = {
         profile: 'SEC_01 // ABOUT_ME',
         works: 'SEC_02 // ARTWORKS',
-        shop: 'SEC_03 // LATEST_SHOP_&_SUPPORT'
+        shop: 'SEC_03 // LATEST_SHOP_&_SUPPORT',
+        mailorder: 'SEC_04 // MAIL_ORDER_REGIONS'
       };
 
       function switchTab(tabKey) {
@@ -1055,7 +1219,7 @@
               <img src="${primarySrc}" 
                    alt="${item.title}"
                    referrerpolicy="no-referrer"
-                   onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${mirrorFallback}';}else{this.onerror=null;this.src='https://placehold.co/600x840/061547/ffffff?text=Pixiv+%23${item.id}';}"
+                   onerror="if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${mirrorFallback}';}else{this.onerror=null;this.src='https://placehold.co/600x840/061547/ffffff?text=${encodeURIComponent(item.title)}';}"
                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-2 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-between">
                 <span class="text-[11px] font-bold text-white truncate">${item.title}</span>
@@ -1195,6 +1359,61 @@
 
       renderShopCards();
       autoSyncFanboxPosts();
+
+      // 8. 第四頁：場外通販 (HK / TW 點擊彈出 RG34 跳轉按鈕)
+      const regionButtons = document.querySelectorAll('[data-region]');
+      const mailOrderEventPopup = document.getElementById('mailOrderEventPopup');
+      const popupRegionTitle = document.getElementById('popupRegionTitle');
+      const mailOrderEventButtons = document.getElementById('mailOrderEventButtons');
+      const closeMailOrderPopup = document.getElementById('closeMailOrderPopup');
+
+      function openRegionPopup(regionKey) {
+        const regionData = CONFIG.mailOrder[regionKey];
+        if (!regionData) return;
+
+        playUiTick(880);
+
+        regionButtons.forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-region') === regionKey);
+        });
+
+        popupRegionTitle.textContent = regionData.headerLabel;
+        mailOrderEventButtons.innerHTML = '';
+
+        regionData.events.forEach(ev => {
+          const linkBtn = document.createElement('a');
+          linkBtn.href = ev.url;
+          linkBtn.target = '_blank';
+          linkBtn.rel = 'noopener noreferrer';
+          linkBtn.className = 'w-full sm:w-auto flex-1 min-w-[220px] inline-flex items-center justify-between gap-4 bg-ef-navy hover:bg-[#0d277a] text-white px-5 py-3.5 rounded-lg font-black shadow-md transition-all hover:-translate-y-0.5 active:scale-95';
+          linkBtn.innerHTML = `
+            <div class="flex items-center gap-3 text-left">
+              <span class="bg-[#d8bd68] text-[#061547] font-mono text-sm font-black px-2.5 py-1 rounded">
+                ${ev.name}
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-white/95">${ev.sub}</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs text-[#d8bd68]"></i>
+          `;
+          mailOrderEventButtons.appendChild(linkBtn);
+        });
+
+        mailOrderEventPopup.classList.remove('hidden', 'pop-reveal');
+        void mailOrderEventPopup.offsetWidth;
+        mailOrderEventPopup.classList.add('pop-reveal');
+      }
+
+      regionButtons.forEach(btn => {
+        btn.addEventListener('click', () => openRegionPopup(btn.getAttribute('data-region')));
+      });
+
+      if (closeMailOrderPopup) {
+        closeMailOrderPopup.addEventListener('click', () => {
+          playUiTick(540);
+          mailOrderEventPopup.classList.add('hidden');
+          regionButtons.forEach(btn => btn.classList.remove('active'));
+        });
+      }
     });
   </script>
 </body>
